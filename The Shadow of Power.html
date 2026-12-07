@@ -1,0 +1,1450 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Στη Σκιά των Ισχυρών — Η Καθημερινότητα του Απλού Ανθρώπου στη Θεσσαλία & τα Φάρσαλα</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            slateDark: '#0e1015',
+            cardSurface: '#161922',
+            cardElevated: '#1d212d',
+            goldPharsalos: '#d4af37',
+            goldSoft: '#e8cc75',
+            terracotta: '#c85a32',
+            ivoryText: '#f4f0e8',
+            mutedText: '#b8b2a6'
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Manrope"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #0e1015;
+      color: #f4f0e8;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(212, 175, 55, 0.06) 0%, transparent 45%),
+        radial-gradient(circle at 88% 82%, rgba(200, 90, 50, 0.07) 0%, transparent 50%);
+    }
+
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .slide-enter.slide-enter { animation: none !important; opacity: 1 !important; transform: none !important; }
+      .media-figure img,
+      #lb-img,
+      #lb-backdrop { transition: none; }
+    }
+
+    .slide-enter {
+      animation: fadeSlideIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0e1015;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2c3140;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #d4af37;
+    }
+
+    .gold-border {
+      border: 1px solid rgba(212, 175, 55, 0.22);
+    }
+    .terracotta-border {
+      border: 1px solid rgba(200, 90, 50, 0.55);
+    }
+
+    /* =====================================================================
+       LANDSCAPE DECK — ΣΚΕΛΕΤΟΣ ΓΙΑ 16:9 / ΠΡΟΒΟΛΕΑ
+       ===================================================================== */
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+
+    .deck-slide { min-height: 100%; }
+    .slide-pad { padding: clamp(6px, 1vh, 16px) clamp(10px, 1.5vw, 30px); }
+    .slide-title { font-size: clamp(1.5rem, 0.85rem + 1.5vw, 2.6rem); line-height: 1.1; }
+    .axis-text { font-size: clamp(13.5px, 0.66vw + 0.78vh, 19px); line-height: 1.52; }
+    .axis-title { font-size: clamp(10.5px, 0.48vw + 0.55vh, 14px); letter-spacing: 0.14em; }
+
+    .period-grid { display: grid; grid-template-columns: 1fr; gap: clamp(14px, 1.5vw, 30px); }
+    .period-grid > * { min-width: 0; }
+
+    @media (min-width: 1024px) {
+      html, body { height: 100%; }
+      body { height: 100dvh; overflow: hidden; }
+      #slide-container {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        scrollbar-gutter: stable;
+      }
+      body.lb-open #slide-container { overflow: hidden; }
+      .period-grid { grid-template-columns: 1fr 1fr; align-items: center; }
+      .media-figure--fill { height: clamp(300px, 57vh, 620px); }
+      .deck-slide {
+        min-height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+    }
+
+    .axis-box {
+      border-radius: 12px;
+      padding: clamp(9px, 1.1vh, 15px) clamp(11px, 1vw, 18px);
+      border: 1px solid rgba(212, 175, 55, 0.16);
+      background: rgba(14, 16, 21, 0.62);
+    }
+    .axis-box--daily {
+      background: rgba(29, 33, 45, 0.72);
+      border-color: rgba(212, 175, 55, 0.24);
+    }
+    .axis-box--psy {
+      background: rgba(200, 90, 50, 0.12);
+      border-color: rgba(200, 90, 50, 0.42);
+    }
+
+    /* =====================================================================
+       ΕΙΚΟΝΕΣ (κλικ = μεγέθυνση)
+       ===================================================================== */
+    .media-figure {
+      position: relative;
+      display: block;
+      overflow: hidden;
+      border-radius: 14px;
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      background: #12141b;
+      cursor: zoom-in;
+      outline: none;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+    }
+    .media-figure img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+    }
+    .media-figure:hover img,
+    .media-figure:focus-visible img { transform: scale(1.05); filter: brightness(1.08); }
+    .media-figure:focus-visible { box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.75); }
+
+    .media-zoom {
+      position: absolute;
+      top: 9px;
+      right: 9px;
+      width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      border-radius: 9999px;
+      background: rgba(10, 11, 15, 0.62);
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      color: #e8cc75;
+      opacity: 0;
+      transform: translateY(-4px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      pointer-events: none;
+      backdrop-filter: blur(4px);
+    }
+    .media-figure:hover .media-zoom,
+    .media-figure:focus-visible .media-zoom { opacity: 1; transform: translateY(0); }
+
+    .media-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 28px 14px 10px;
+      font-size: clamp(11px, 0.32vw + 0.62vh, 14px);
+      line-height: 1.35;
+      color: #f4f0e8;
+      background: linear-gradient(to top, rgba(7, 8, 12, 0.92), rgba(7, 8, 12, 0));
+      pointer-events: none;
+    }
+    .media-figure--thumb .media-caption { display: none; }
+
+    .cover-frame {
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      border-color: rgba(212, 175, 55, 0.18);
+    }
+    .cover-frame::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        100deg,
+        rgba(10, 11, 15, 0.97) 0%,
+        rgba(10, 11, 15, 0.9) 40%,
+        rgba(10, 11, 15, 0.42) 72%,
+        rgba(10, 11, 15, 0.72) 100%
+      );
+      pointer-events: none;
+    }
+
+    /* =====================================================================
+       LIGHTBOX — 1ο κλικ μεγέθυνση, 2ο κλικ επιστροφή
+       ===================================================================== */
+    #lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(10px, 2.4vh, 34px);
+    }
+    #lightbox.is-open { display: flex; }
+    #lb-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(4, 5, 8, 0.95);
+      backdrop-filter: blur(8px);
+      opacity: 0;
+      transition: opacity 0.32s ease;
+    }
+    #lightbox.is-open #lb-backdrop { opacity: 1; }
+
+    #lightbox-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      max-width: 96vw;
+      max-height: 94vh;
+    }
+    #lb-img {
+      display: block;
+      max-width: 96vw;
+      max-height: 80vh;
+      width: auto;
+      height: auto;
+      border-radius: 12px;
+      border: 1px solid rgba(212, 175, 55, 0.38);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.75);
+      will-change: transform, opacity;
+      cursor: zoom-out;
+      opacity: 0;
+    }
+    #lb-caption {
+      font-family: "Playfair Display", Georgia, serif;
+      font-style: italic;
+      font-size: clamp(12px, 1.2vh + 0.3vw, 17px);
+      color: #e8cc75;
+      text-align: center;
+      max-width: 82vw;
+    }
+    #lb-hint {
+      font-size: 9.5px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #8d877c;
+    }
+    #lb-close {
+      position: fixed;
+      top: clamp(10px, 2vh, 22px);
+      right: clamp(10px, 2vw, 26px);
+      z-index: 95;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      background: rgba(22, 25, 34, 0.92);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      color: #e8cc75;
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    #lb-close:hover { background: rgba(212, 175, 55, 0.22); }
+
+    @media (max-height: 800px) {
+      .period-grid { gap: 16px; }
+      .slide-title { font-size: clamp(1.4rem, 0.8rem + 1.2vw, 2.05rem); }
+      .axis-text { font-size: clamp(13px, 0.55vw + 0.62vh, 16px); line-height: 1.46; }
+      .axis-box { padding: 8px 11px; }
+      .media-figure--fill { height: clamp(240px, 50vh, 430px); }
+      .media-caption { padding-top: 18px; }
+      #lb-img { max-height: 78vh; }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col justify-between selection:bg-goldPharsalos selection:text-slateDark">
+  <div class="grain-overlay"></div>
+
+  <!-- Επάνω Μπάρα Ελέγχου & Χρονογραμμής -->
+  <header class="sticky top-0 z-30 shrink-0 bg-slateDark/95 backdrop-blur-md border-b border-goldPharsalos/20 px-3 sm:px-5 py-1.5">
+    <div class="max-w-[1780px] mx-auto flex flex-wrap items-center justify-between gap-3">
+      
+      <!-- Τίτλος Εκδήλωσης -->
+      <div class="flex items-center gap-3">
+        <div class="w-2.5 h-2.5 rounded-full bg-goldPharsalos shadow-[0_0_10px_#d4af37]"></div>
+        <span class="font-serif text-base sm:text-lg tracking-wide text-goldSoft font-semibold">
+          Φάρσαλα • Ιστορική Έρευνα
+        </span>
+      </div>
+
+      <!-- Χρονογραμμή Πλοήγησης 7 Ενοτήτων -->
+      <nav aria-label="Πλοήγηση Εποχών" class="flex items-center gap-1.5 overflow-x-auto max-w-full py-1" id="timeline-nav">
+      </nav>
+
+      <!-- Πλήρης Οθόνη -->
+      <div class="flex items-center gap-2">
+        <button onclick="toggleFullscreen()" title="Πλήρης Οθόνη"
+          class="px-3 py-1.5 rounded-lg bg-cardSurface hover:bg-goldPharsalos/20 text-goldPharsalos border border-goldPharsalos/30 transition-all flex items-center gap-1.5 text-xs font-medium">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+          </svg>
+          <span class="hidden md:inline">Πλήρης Οθόνη</span>
+        </button>
+      </div>
+    </div>
+    <!-- Υπο-πλοήγηση Υποπεριόδων της Τρέχουσας Ενότητας -->
+    <div class="max-w-[1780px] mx-auto flex items-center gap-2 mt-1.5">
+      <span id="subnav-label" class="hidden sm:inline text-[10.5px] uppercase tracking-[0.16em] text-mutedText shrink-0">
+        Υποπερίοδοι
+      </span>
+      <div id="subnav" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5" role="tablist" aria-label="Υποπερίοδοι ενότητας"></div>
+    </div>
+
+    <!-- Μπάρα Προόδου Ενοτήτων -->
+    <div class="w-full h-0.5 bg-cardSurface mt-1.5 rounded-full overflow-hidden">
+      <div id="reading-progress-bar" class="h-full bg-gradient-to-r from-goldPharsalos to-terracotta transition-all duration-500" style="width: 14%"></div>
+    </div>
+  </header>
+
+  <!-- Κύριος Χώρος Παρουσίασης (landscape stage) -->
+  <main id="slide-container" class="flex-grow w-full max-w-[1780px] mx-auto px-2 sm:px-4 py-1 sm:py-2 flex flex-col justify-start">
+  </main>
+
+  <!-- Κάτω Μπάρα Πλοήγησης & Δεικτών Εξάρτησης -->
+  <footer class="sticky bottom-0 z-30 shrink-0 bg-slateDark/95 backdrop-blur-md border-t border-goldPharsalos/20 px-3 sm:px-5 py-2">
+    <div class="max-w-[1780px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+      
+      <!-- Δείκτες Κεντρικής Θέσης -->
+      <div class="flex items-center gap-4 sm:gap-8 w-full sm:w-auto justify-center sm:justify-start">
+        <div class="flex flex-col gap-1 min-w-[145px] sm:min-w-[180px]">
+          <div class="flex justify-between text-[11px] uppercase tracking-wider text-mutedText">
+            <span>Κλίμακα Εξουσίας</span>
+            <span id="power-scale-text" class="text-goldPharsalos font-semibold">—</span>
+          </div>
+          <div class="w-full h-1.5 bg-cardSurface rounded-full overflow-hidden">
+            <div id="power-scale-bar" class="h-full bg-goldPharsalos transition-all duration-700 rounded-full" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1 min-w-[145px] sm:min-w-[180px]">
+          <div class="flex justify-between text-[11px] uppercase tracking-wider text-mutedText">
+            <span>Βάθος Εξάρτησης</span>
+            <span id="dependency-depth-text" class="text-terracotta font-semibold">—</span>
+          </div>
+          <div class="w-full h-1.5 bg-cardSurface rounded-full overflow-hidden">
+            <div id="dependency-depth-bar" class="h-full bg-gradient-to-r from-goldPharsalos to-terracotta transition-all duration-700 rounded-full" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Κουμπιά Πλοήγησης -->
+      <div class="flex items-center gap-3">
+        <button id="btn-prev" onclick="prevSlide()"
+          class="px-4 py-2 rounded-xl bg-cardSurface hover:bg-goldPharsalos/20 disabled:opacity-30 disabled:pointer-events-none text-ivoryText border border-goldPharsalos/30 text-sm font-medium flex items-center gap-2 transition-all">
+          <svg class="w-4 h-4 text-goldPharsalos" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+          </svg>
+          <span>Προηγούμενη</span>
+        </button>
+
+        <div class="flex flex-col items-center leading-tight px-1.5">
+          <span id="slide-counter" class="text-xs sm:text-sm font-serif text-ivoryText/90">
+            1 / 25
+          </span>
+          <span class="hidden lg:block text-[9px] uppercase tracking-[0.14em] text-mutedText">
+            ← → · κλικ στις εικόνες
+          </span>
+        </div>
+
+        <button id="btn-next" onclick="nextSlide()"
+          class="px-5 py-2 rounded-xl bg-goldPharsalos hover:bg-goldSoft disabled:opacity-30 disabled:pointer-events-none text-slateDark font-semibold text-sm flex items-center gap-2 shadow-lg shadow-goldPharsalos/10 transition-all">
+          <span>Επόμενη</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX: 1ο κλικ = μεγέθυνση, 2ο κλικ = επιστροφή στη θέση της -->
+  <div id="lightbox" role="dialog" aria-modal="true" aria-label="Μεγεθυμένη εικόνα">
+    <div id="lb-backdrop"></div>
+    <button id="lb-close" type="button" aria-label="Κλείσιμο εικόνας">
+      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+      <span>Κλείσιμο</span>
+    </button>
+    <div id="lightbox-content">
+      <img id="lb-img" alt="" draggable="false" />
+      <p id="lb-caption"></p>
+      <p id="lb-hint">Κλικ για επιστροφή • Esc</p>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // ΠΛΗΡΗΣ ΒΑΣΗ ΔΕΔΟΜΕΝΩΝ ΙΣΤΟΡΙΚΗΣ ΕΡΕΥΝΑΣ (7 ΕΝΟΤΗΤΕΣ / 21 ΑΝΑΛΥΤΙΚΕΣ ΚΑΡΤΕΣ)
+    // =========================================================================
+    const slidesData = [
+      // -----------------------------------------------------------------------
+      // ΕΝΟΤΗΤΑ 0: ΕΙΣΑΓΩΓΗ & ΚΕΝΤΡΙΚΗ ΘΕΣΗ
+      // -----------------------------------------------------------------------
+      {
+        id: 'intro',
+        shortTitle: '0. Εισαγωγή',
+        eraTag: 'Ενότητα 0 • Θεσσαλία & Φάρσαλα • Διαχρονική Ιστορική Έρευνα',
+        title: 'Στη Σκιά των Ισχυρών',
+        subtitle: 'Πώς η εξουσία, τα σημεία καμπής και ο πόλεμος σμίλεψαν τις καθημερινές συνήθειες, την ψυχολογία και την ελευθερία του απλού ανθρώπου',
+        powerScale: 8,
+        powerLabel: 'Αφετηρία',
+        dependencyDepth: 10,
+        dependencyLabel: 'Διαχρονική Σταθερά',
+        isIntro: true,
+        introCards: [
+          {
+            badge: 'Ο Τόπος ως Αιώνιο Σταυροδρόμι',
+            title: 'Ο Θεσσαλικός Κάμπος και τα Φάρσαλα',
+            text: 'Απλωμένος ανάμεσα σε ψηλά βουνά και στρατηγικά περάσματα, ο θεσσαλικός κάμπος —με επίκεντρο την αρχαία Φάρσαλο και τον περίγυρό της— υπήρξε πάντοτε ένας τόπος ευλογημένος από τη γη του, αλλά και καταδικασμένος από τη γεωγραφία του. Κάθε στρατός που κατέβαινε από τον Βορρά ή ανέβαινε από τον Νότο περνούσε αναγκαστικά από εδώ. Για τον απλό άνθρωπο που καλλιεργούσε αυτό το χώμα, η Ιστορία δεν ήταν ποτέ ένα μακρινό αφήγημα· ήταν ο θόρυβος των οπλών έξω από το χωριό, η φορολογική απόδειξη στο αλώνι και η διαρκής αγωνία για την επόμενη μέρα.'
+          },
+          {
+            badge: 'Η Κεντρική Θέση της Έρευνας',
+            title: 'Όσο Μεγαλώνει η Εξουσία, Τόσο Βαθαίνει η Εξάρτηση',
+            text: 'Αν παρακολουθήσουμε τη ζωή του απλού ανθρώπου από τις πρώτες γραπτές μαρτυρίες της Μυκηναϊκής εποχής μέχρι τις μέρες μας, ανακαλύπτουμε μια αμείλικτη ιστορική αλήθεια: η εξάρτηση του καθημερινού ανθρώπου από τα κέντρα εξουσίας δεν έπαψε ποτέ. Όμως υπάρχει μια καθοριστική εξέλιξη. Όσο η εξουσία μετακινούνταν από το τοπικό ανάκτορο ή την πόλη-κράτος σε αχανείς αυτοκρατορίες, εθνικά κράτη και παγκόσμια κέντρα αποφάσεων, τόσο πιο απρόσωπη, ισχυρή και διεισδυτική γινόταν μέσα στην ίδια την καθημερινότητα, το τραπέζι και τη σκέψη του.'
+          }
+        ]
+      },
+
+      // -----------------------------------------------------------------------
+      // ΕΝΟΤΗΤΑ 1: ΑΡΧΑΙΟΙ ΧΡΟΝΟΙ (5 ΥΠΟΠΕΡΙΟΔΟΙ - ΚΑΡΤΕΣ)
+      // -----------------------------------------------------------------------
+      {
+        id: 'ancient',
+        shortTitle: '1. Αρχαιότητα',
+        eraTag: 'Ενότητα 1η • Αρχαίοι Χρόνοι (16ος αι. – 197 π.Χ.)',
+        title: 'Από τις Πρώτες Γραπτές Μαρτυρίες στα Ελληνιστικά Βασίλεια',
+        subtitle: 'Πέντε διαδοχικές εποχές που δείχνουν πώς ο άνθρωπος της Θεσσαλίας πέρασε από τον ανακτορικό έλεγχο στην υποταγή των μεγάλων αυτοκρατοριών',
+        powerScale: 26,
+        powerLabel: 'Από το Ανάκτορο στα Βασίλεια',
+        dependencyDepth: 36,
+        dependencyLabel: 'Χωρική & Στρατιωτική',
+        cards: [
+          {
+            code: '1.1',
+            period: '16ος – 12ος αι. π.Χ.',
+            title: 'Μυκηναϊκή Εποχή & οι Πρώτες Γραπτές Μαρτυρίες',
+            isTurningPoint: false,
+            powerContext: 'Εδώ ξεκινούν τα πρώτα χειροπιαστά ιστορικά και αρχαιολογικά τεκμήρια για τη Θεσσαλία, με οχυρωμένες ακροπόλεις (όπως η Ιωλκός και η μυθική Φθία στην ευρύτερη περιοχή των Φαρσάλων) και πήλινες πινακίδες της Γραμμικής Β΄ (της πρώτης ελληνικής γραφής). Στην κορυφή βρισκόταν ο άνακτας (ο απόλυτος βασιλιάς και θρησκευτικός ηγέτης του ανακτόρου), ο οποίος κυβερνούσε μέσω ενός αυστηρού δικτύου γραφέων και επιθεωρητών που κατέγραφαν κάθε πτυχή της παραγωγής.',
+            dailyLife: 'Ο απλός άνθρωπος —ο βοσκός, ο γεωργός, ο χαλκουργός και η υφάντρα— λειτουργούσε ως γρανάζι μιας συγκεντρωτικής ανακτορικής οικονομίας. Οι πινακίδες μαρτυρούν ότι το ανάκτορο γνώριζε πόσα πρόβατα έβοσκαν στον κάμπο, πόσο μαλλί έπρεπε να παραδοθεί και πόσο σιτάρι θα έμενε στον παραγωγό. Το ψωμί, το λάδι και το ένδυμα περνούσαν πρώτα από τις βασιλικές αποθήκες.',
+            psychology: 'Ο άνθρωπος αντιλαμβανόταν την εξουσία ως θεϊκή και αδιαπραγμάτευτη τάξη. Ο άνακτας δεν ήταν απλώς ένας άρχοντας· θεωρούνταν εκπρόσωπος των θεών στη γη, γεγονός που καθιστούσε την υπακοή και την παράδοση της παραγωγής φυσικό νόμο επιβίωσης.'
+          },
+          {
+            code: '1.2',
+            period: '11ος – 8ος αι. π.Χ.',
+            title: 'Οι «Σκοτεινοί Αιώνες» & η Κάθοδος των Θεσσαλών',
+            isTurningPoint: false,
+            powerContext: 'Μετά την αιφνίδια κατάρρευση των μυκηναϊκών ανακτόρων, η γραφή χάθηκε και ακολούθησαν αιώνες αναταραχής και μετακινήσεων πληθυσμών. Πολεμικά φύλα —οι Θεσσαλοί— κατέβηκαν από τα βορειοδυτικά, κατέλαβαν τον εύφορο κάμπο και υπέταξαν διά της βίας τους παλαιότερους κατοίκους της περιοχής.',
+            dailyLife: 'Αυτή η κατάκτηση γέννησε τον θεσμό των πενεστών (των γηγενών καλλιεργητών της Θεσσαλίας που έχασαν τη γη τους από τους κατακτητές και δέθηκαν κληρονομικά με τα κτήματα των νέων αφεντάδων). Ο πενέστης δεν πουλιόταν έξω από τη Θεσσαλία όπως ένας κοινός δούλος, αλλά ήταν υποχρεωμένος να καλλιεργεί το χωράφι του κυρίου του, να παραδίδει προκαθορισμένο μέρος της σοδειάς και να τον ακολουθεί στον πόλεμο ως πεζός.',
+            psychology: 'Η βίαιη απώλεια της γης δημιούργησε ένα βαθύ τραύμα υποτέλειας που πέρασε από πατέρα σε γιο. Ο απλός καλλιεργητής έμαθε να ζει με τη συνείδηση του ηττημένου: δούλευε το χώμα των προγόνων του γνωρίζοντας ότι δεν του ανήκει, με μόνη ανταμοιβή την ανοχή του κατακτητή.'
+          },
+          {
+            code: '1.3',
+            period: '7ος – 6ος αι. π.Χ.',
+            title: 'Αρχαϊκή Εποχή & οι Μεγάλοι Αριστοκρατικοί Οίκοι',
+            isTurningPoint: false,
+            powerContext: 'Στην αρχαϊκή Θεσσαλία, η εξουσία συγκεντρώθηκε στα χέρια λίγων πανίσχυρων αριστοκρατικών οικογενειών —των Αλευάδων στη Λάρισα, των Σκοπάδων στην Κραννώνα και των Εχεκρατιδών στη Φάρσαλο— που κατείχαν απέραντες εκτάσεις και συντηρούσαν το φημισμένο θεσσαλικό ιππικό. Σε περιόδους κρίσης εξέλεγαν τον ταγό (τον ανώτατο στρατιωτικό και πολιτικό άρχοντα ολόκληρης της Θεσσαλίας).',
+            dailyLife: 'Η καθημερινότητα στον κάμπο καθοριζόταν από το χάσμα ανάμεσα στον έφιππο ευγενή και τον πεζό χωρικό. Οι μικροκαλλιεργητές και οι πενέστες δούλευαν από την αυγή μέχρι τη δύση για να συντηρούν την πολυτελή ζωή των αρχόντων, τα άλογα του πολέμου και τους αγώνες, ενώ κάθε διαφωνία κρινόταν στα δικαστήρια των ίδιων των γαιοκτημόνων.',
+            psychology: 'Η δύναμη του ιππέα ευγενή φάνταζε ανίκητη στα μάτια του άοπλου αγρότη. Η κοινωνική κινητικότητα ήταν σχεδόν μηδενική, καλλιεργώντας μια κλειστή, τοπικιστική νοοτροπία όπου η προστασία του ισχυρού οίκου της Φαρσάλου θεωρούνταν το μοναδικό καταφύγιο απέναντι στην αβεβαιότητα.'
+          },
+          {
+            code: '1.4',
+            period: '5ος – 4ος αι. π.Χ.',
+            title: 'Κλασική Εποχή & Εμφύλιες Συγκρούσεις των Πόλεων',
+            isTurningPoint: false,
+            powerContext: 'Κατά τους κλασικούς αιώνες, η Θεσσαλία σπαράχθηκε από εσωτερικές συγκρούσεις ανάμεσα στις πόλεις-κράτη της (ιδίως ανάμεσα στις Φερές, τη Φάρσαλο και τη Λάρισα) καθώς και από τις παρεμβάσεις της Αθήνας, της Σπάρτης και της Θήβας.',
+            dailyLife: 'Ο χωρικός ζούσε με τον καθημερινό εφιάλτη της δήωσης (της συστηματικής καταστροφής των σπαρτών, των αμπελιών και των ελαιώνων από τον εχθρικό στρατό ώστε να λυγίσει ο πληθυσμός από την πείνα) και του εξανδραποδισμού (της ολοκληρωτικής υποδούλωσης των κατοίκων μιας ηττημένης πόλης, όπου οι άνδρες θανατώνονταν ή πουλιούνταν και τα γυναικόπαιδα οδηγούνταν στα σκλαβοπάζαρα). Οι αγρότες θέριζαν βιαστικά, έκρυβαν το σιτάρι σε υπόγειους σιρούς (λαξευτούς λάκκους αποθήκευσης) και επέστρεφαν τρέχοντας πίσω από τα τείχη της Φαρσάλου πριν κλείσουν οι πύλες το σούρουπο.',
+            psychology: 'Ο φόβος έγινε η δεύτερη φύση του ανθρώπου. Η ελευθερία βιωνόταν ως κάτι εξαιρετικά εύθραυστο, που σταματούσε κυριολεκτικά εκεί που τελείωνε η σκιά των πέτρινων τειχών της πόλης.'
+          },
+          {
+            code: '1.5',
+            period: '352 – 197 π.Χ.',
+            title: 'Μακεδονική Κυριαρχία & Ελληνιστικοί Χρόνοι',
+            isTurningPoint: true,
+            turningPointTitle: 'ΣΗΜΕΙΟ ΚΑΜΠΗΣ: Η Απώλεια της Τοπικής Αυτονομίας και η Αλλαγή Κλίμακας',
+            powerContext: 'Όταν ο Φίλιππος Β΄ της Μακεδονίας ανακηρύχθηκε ισόβιος ταγός της Θεσσαλίας το 352 π.Χ., και αργότερα υπό τους διαδόχους του Μεγάλου Αλεξάνδρου, οι θεσσαλικές πόλεις έπαψαν να αποφασίζουν μόνες τους. Η Φάρσαλος και οι γειτονικές πόλεις βρέθηκαν με μόνιμες μακεδονικές φρουρές και έγιναν πεδία σύγκρουσης ανάμεσα στους Μακεδόνες βασιλείς και την Αιτωλική Συμπολιτεία.',
+            dailyLife: 'Για πρώτη φορά, οι φόροι που μάζευε ο αγρότης δεν έμεναν στον τόπο του, αλλά έφευγαν για να πληρώσουν μισθοφορικούς στρατούς στην Πέλλα και εκστρατείες στην Ανατολή. Ξένοι στρατιώτες έμεναν επιταγμένοι στα σπίτια των κατοίκων, ενώ οι νέοι στρατολογούνταν για πολέμους που διεξάγονταν χιλιάδες στάδια μακριά από τον θεσσαλικό κάμπο.',
+            psychology: 'Εδώ συντελείται η πρώτη μεγάλη ψυχολογική μετατόπιση: η εξουσία απομακρύνεται από την τοπική αγορά. Ο απλός άνθρωπος αρχίζει να αντιλαμβάνεται ότι η ζωή του δεν κρίνεται πια από τους άρχοντες που βλέπει μπροστά του, αλλά από μακρινές βασιλικές αυλές τις οποίες δεν μπορεί ούτε να δει ούτε να επηρεάσει.'
+          }
+        ]
+      },
+
+      // -----------------------------------------------------------------------
+      // ΕΝΟΤΗΤΑ 2: ΡΩΜΑΪΚΗ ΑΥΤΟΚΡΑΤΟΡΙΑ (3 ΥΠΟΠΕΡΙΟΔΟΙ - ΚΑΡΤΕΣ)
+      // -----------------------------------------------------------------------
+      {
+        id: 'roman',
+        shortTitle: '2. Ρωμαϊκή Εποχή',
+        eraTag: 'Ενότητα 2η • Ρωμαϊκή Αυτοκρατορία (197 π.Χ. – 4ος αι. μ.Χ.)',
+        title: 'Ο Παγκόσμιος Κυρίαρχος και η Μεταστροφή της Σκέψης',
+        subtitle: 'Όταν η Ρώμη μετέτρεψε τον θεσσαλικό κάμπο σε αυτοκρατορική επαρχία και δίδαξε στον άνθρωπο την αδυναμία μπροστά στην παγκόσμια ισχύ',
+        powerScale: 52,
+        powerLabel: 'Αυτοκρατορική Ρώμη',
+        dependencyDepth: 56,
+        dependencyLabel: 'Ψυχολογική & Νομική',
+        cards: [
+          {
+            code: '2.1',
+            period: '197 – 48 π.Χ.',
+            title: 'Η Ρωμαϊκή Κατάκτηση & η Μάχη των Φαρσάλων',
+            isTurningPoint: true,
+            turningPointTitle: 'ΣΗΜΕΙΟ ΚΑΜΠΗΣ: Πώς η Ρωμαϊκή Αυτοκρατορία Άλλαξε το Μυαλό του Ανθρώπου',
+            powerContext: 'Μετά τη μάχη στις Κυνός Κεφαλές (197 π.Χ.), η Ρώμη έγινε ο απόλυτος ρυθμιστής της Θεσσαλίας. Το 48 π.Χ., ο Ιούλιος Καίσαρας και ο Πομπήιος συγκρούστηκαν στον κάμπο των Φαρσάλων για την παγκόσμια κυριαρχία. Η Ρώμη διοικούσε πλέον με σιδηρά γραφειοκρατία, ρωμαϊκούς δρόμους, κήνσορες (απογραφείς περιουσιών) και λεγεώνες που δεν γνώριζαν ήττα.',
+            dailyLife: 'Κατά τον ρωμαϊκό εμφύλιο, ο κάμπος των Φαρσάλων ποδοπατήθηκε από δεκάδες χιλιάδες λεγεωνάριους που άρπαξαν τη σοδειά, έσφαξαν τα κοπάδια και υποχρέωσαν τους χωρικούς σε εξοντωτικές μεταφορές εφοδίων. Στη συνέχεια, οι ρωμαϊκοί φόροι επιβλήθηκαν με μαθηματική ακρίβεια σε νόμισμα, στραγγίζοντας κάθε περίσσευμα των νοικοκυριών.',
+            psychology: 'Αυτή η εποχή άλλαξε ριζικά τη σκέψη του απλού ανθρώπου. Συνειδητοποίησε ότι απέναντί του δεν είχε έναν τοπικό βασιλιά που μπορούσε να ανατραπεί, αλλά μια αχανή, αθάνατη παγκόσμια μηχανή. Γεννήθηκε η μοιρολατρική αίσθηση ότι «ουδείς μπορεί να αντισταθεί στη Ρώμη». Ο πολίτης υποχώρησε ψυχολογικά στη θέση του υπηκόου, εγκαταλείποντας κάθε φιλοδοξία συλλογικής αντίστασης.'
+          },
+          {
+            code: '2.2',
+            period: '1ος – 2ος αι. μ.Χ.',
+            title: 'Η «Pax Romana» (Ρωμαϊκή Ειρήνη) & τα Λατιφούντια',
+            isTurningPoint: false,
+            powerContext: 'Η εδραίωση της αυτοκρατορίας έφερε την περίφημη Pax Romana (την εσωτερική ειρήνη και σταθερότητα που επέβαλε η ρωμαϊκή στρατιωτική ισχύς σε όλη τη Μεσόγειο). Στη Θεσσαλία, η γη συγκεντρώθηκε σε τεράστια ιδιωτικά κτήματα Ρωμαίων αξιωματούχων και πλούσιων ντόπιων ευγενών, τα λεγόμενα λατιφούντια (απέραντες αγροτικές εκτάσεις που καλλιεργούνταν από πλήθη δούλων και φτωχών μισθωτών).',
+            dailyLife: 'Οι τοπικές επιδρομές σταμάτησαν και οι δρόμοι άνοιξαν για το εμπόριο, δίνοντας μια αίσθηση καθημερινής ασφάλειας. Όμως ο μικρός ανεξάρτητος αγρότης εξαφανίστηκε: μη μπορώντας να αντέξει τη βαριά ρωμαϊκή φορολογία, πούλησε το χωράφι του στους μεγαλογαιοκτήμονες και δούλευε πλέον ως μεροκαματιάρης στη γη που κάποτε ήταν δική του.',
+            psychology: 'Ο άνθρωπος αντάλλαξε την ελευθερία και την ιδιοκτησία του με την ησυχία. Η ειρήνη της αυτοκρατορίας τον έκανε να συνηθίσει στην απάθεια: αρκούνταν στην καθημερινή επιβίωση, στρεφόμενος στον ιδιωτικό του μικρόκοσμο και στις νέες θρησκευτικές αναζητήσεις που υπόσχονταν παρηγοριά.'
+          },
+          {
+            code: '2.3',
+            period: '3ος – 4ος αι. μ.Χ.',
+            title: 'Η Αυτοκρατορική Κρίση & το Δέσιμο του Αγρότη στη Γη',
+            isTurningPoint: false,
+            powerContext: 'Ο 3ος αιώνας έφερε φοβερό πληθωρισμό, εμφυλίους πολέμους αυτοκρατόρων και τις πρώτες επιδρομές γερμανικών φύλων (Γότθων) στον ελλαδικό χώρο. Για να σώσουν την αυτοκρατορία, οι αυτοκράτορες Διοκλητιανός και Μέγας Κωνσταντίνος επέβαλαν ένα ασφυκτικό κρατικό καθεστώς ελέγχου τιμών, επαγγελμάτων και φορολογίας.',
+            dailyLife: 'Με αυτοκρατορικούς νόμους, οι φτωχοί αγρότες μετατράπηκαν σε κολωνούς (κληρονομικούς καλλιεργητές που δέθηκαν νομικά με το χωράφι του γαιοκτήμονα και απαγορευόταν να φύγουν από αυτό, ώστε το κράτος να εισπράττει σίγουρα τους φόρους). Παράλληλα, κάθε επάγγελμα έγινε υποχρεωτικά κληρονομικό από πατέρα σε γιο.',
+            psychology: 'Η ελευθερία επιλογής εξαφανίστηκε ολοκληρωτικά. Ο απλός άνθρωπος ένιωθε παγιδευμένος σε ένα αόρατο κλουβί νόμων: γεννιόταν, ζούσε και πέθαινε στο ίδιο χωράφι, γνωρίζοντας ότι η φυγή ισοδυναμούσε με βαρύ έγκλημα κατά του αυτοκράτορα.'
+          }
+        ]
+      },
+
+      // -----------------------------------------------------------------------
+      // ΕΝΟΤΗΤΑ 3: ΒΥΖΑΝΤΙΝΗ ΑΥΤΟΚΡΑΤΟΡΙΑ (4 ΥΠΟΠΕΡΙΟΔΟΙ - ΚΑΡΤΕΣ)
+      // -----------------------------------------------------------------------
+      {
+        id: 'byzantine',
+        shortTitle: '3. Βυζάντιο',
+        eraTag: 'Ενότητα 3η • Βυζαντινή Αυτοκρατορία (5ος – 14ος αι. μ.Χ.)',
+        title: 'Πίστη, Φόροι, Εκκλησία και η Κατάρρευση του 1204',
+        subtitle: 'Από τα κάστρα των πρώιμων αιώνων στον διπλό ρόλο των μοναστηριών και τη βίαιη φραγκική κατάκτηση',
+        powerScale: 70,
+        powerLabel: 'Κωνσταντινούπολη, Εκκλησία & Φράγκοι',
+        dependencyDepth: 74,
+        dependencyLabel: 'Οικονομική & Πνευματική',
+        cards: [
+          {
+            code: '3.1',
+            period: '5ος – 7ος αι. μ.Χ.',
+            title: 'Πρώιμο Βυζάντιο, Οχυρώσεις & Σλαβικές Εποικήσεις',
+            isTurningPoint: false,
+            powerContext: 'Η Κωνσταντινούπολη αναδείχθηκε στο νέο ιερό και διοικητικό κέντρο της αυτοκρατορίας. Τον 6ο και 7ο αιώνα, η αδυναμία φύλαξης των βόρειων συνόρων επέτρεψε σε σλαβικά φύλα να εισχωρήσουν στη Θεσσαλία, αναγκάζοντας την αυτοκρατορική διοίκηση να οχυρώσει τα στρατηγικά περάσματα και τις ακροπόλεις, όπως το κάστρο των Φαρσάλων.',
+            dailyLife: 'Ο φόβος επέστρεψε στον θεσσαλικό κάμπο. Οι ανοιχτοί, απροστάτευτοι πεδινοί οικισμοί εγκαταλείφθηκαν και οι κάτοικοι στριμώχτηκαν γύρω από τα τείχη των κάστρων ή κατέφυγαν σε ορεινούς οικισμούς. Η γεωργία περιορίστηκε στα απολύτως αναγκαία και η κτηνοτροφία —που μετακινείται εύκολα σε ώρα κινδύνου— πήρε το προβάδισμα.',
+            psychology: 'Ο κόσμος του ανθρώπου ξαναμίκρυνε. Η αυτοκρατορία φάνταζε μακρινή και ανίκανη να τον προστατεύσει καθημερινά, έτσι ο χωρικός στράφηκε στην προστασία του τοπικού κάστρου και στην προσευχή, αναζητώντας θαύματα και θεϊκή παρέμβαση απέναντι στην ανασφάλεια.'
+          },
+          {
+            code: '3.2',
+            period: '8ος – 10ος αι. μ.Χ.',
+            title: 'Τα «Θέματα» & οι Ελεύθεροι Στρατιώτες-Αγρότες',
+            isTurningPoint: false,
+            powerContext: 'Η Βυζαντινή Αυτοκρατορία ανασυγκροτήθηκε διοικητικά σε θέματα (μεγάλες στρατιωτικές και διοικητικές περιφέρειες, όπως το Θέμα Ελλάδος στο οποίο ανήκε η Θεσσαλία) και στηρίχθηκε στον θεσμό των στρατιωτικών κτημάτων (μικρών αγροτεμαχίων που παραχωρούσε το κράτος σε ελεύθερους αγρότες με αντάλλαγμα την υποχρεωτική στρατιωτική τους υπηρεσία).',
+            dailyLife: 'Για περίπου δύο αιώνες, η ελεύθερη αγροτική κοινότητα ανέπνευσε. Ο χωρικός είχε το δικό του χωράφι, το αμπέλι και τα ζώα του, και πλήρωνε τους φόρους συλλογικά ως κοινότητα. Όμως, το τίμημα ήταν βαρύ: κάθε άνοιξη οι άνδρες έπαιρναν το δόρυ και το άλογό τους για να πολεμήσουν στα σύνορα, αφήνοντας τις γυναίκες μόνες στον θερισμό.',
+            psychology: 'Ο απλός άνθρωπος ένιωθε ξανά μια σχετική αξιοπρέπεια ως ελεύθερος καλλιεργητής, αλλά η ζωή του ανήκε στον αυτοκράτορα: η γη του ήταν δανεισμένη με αντάλλαγμα το ίδιο του το αίμα.'
+          },
+          {
+            code: '3.3',
+            period: '11ος – 12ος αι. μ.Χ.',
+            title: 'Οι «Δυνατοί» & ο Διπλός Ρόλος της Εκκλησίας',
+            isTurningPoint: true,
+            turningPointTitle: 'ΣΗΜΕΙΟ ΚΑΜΠΗΣ: Ο Διπλός Ρόλος της Εκκλησίας — Καταφύγιο Ψυχών ή Μεγάλος Γαιοκτήμονας;',
+            powerContext: 'Από τον 11ο αιώνα, η κεντρική εξουσία εξασθένησε και οι δυνατοί (οι ισχυροί στρατιωτικοί άρχοντες, οι αριστοκράτες και τα μεγάλα μοναστήρια) εξαγόρασαν ή άρπαξαν τα κτήματα των φτωχών αγροτών. Με αυτοκρατορικά χρυσόβουλα (επίσημα διατάγματα με χρυσή σφραγίδα), οι μεγάλοι γαιοκτήμονες και οι μονές απέκτησαν φοροαπαλλαγές και δικαστική εξουσία πάνω στους χωρικούς.',
+            dailyLife: 'Ο ελεύθερος αγρότης έγινε πάροικος (ακτήμονας καλλιεργητής που δούλευε γη η οποία ανήκε σε έναν άρχοντα ή σε ένα μοναστήρι, πληρώνοντας ενοίκιο και φόρους, χωρίς δικαίωμα να φύγει από το κτήμα). Εδώ αναδεικνύεται ο βαθιά αντιφατικός ρόλος της Εκκλησίας: από τη μία πλευρά, οι ενορίες και τα μοναστήρια λειτουργούσαν ως το μοναδικό δίχτυ κοινωνικής προστασίας —έδιναν συσσίτια στους λιμούς, περιέθαλπαν αρρώστους και προστάτευαν τους αδύναμους από τις αυθαιρεσίες των φοροεισπρακτόρων. Από την άλλη πλευρά, όμως, τα μεγάλα μοναστήρια συγκέντρωσαν τεράστια ακίνητη περιουσία στη Θεσσαλία, εισέπρατταν αυστηρά τα ενοίκια από τους δικούς τους παροίκους και απαιτούσαν υποχρεωτικές απλήρωτες εργασίες (αγγαρείες).',
+            psychology: 'Η εξουσία απέκτησε πλέον ιερή νομιμοποίηση. Στη συνείδηση του απλού ανθρώπου, η Εκκλησία ήταν ταυτόχρονα στοργική μητέρα και αυστηρός αφέντης. Η υπομονή απέναντι στη φτώχεια και η υπακοή στους ισχυρούς διδάσκονταν ως χριστιανικές αρετές που θα ανταμείβονταν στη μετά θάνατον ζωή, αφοπλίζοντας κάθε σκέψη εξέγερσης.'
+          },
+          {
+            code: '3.4',
+            period: '1204 – τέλη 14ου αι. μ.Χ.',
+            title: 'Η Άλωση του 1204, οι Φράγκοι & ο Κατακερματισμός',
+            isTurningPoint: true,
+            turningPointTitle: 'ΣΗΜΕΙΟ ΚΑΜΠΗΣ: Η Κατάρρευση της Αυτοκρατορίας και οι Επιδρομές Φράγκων & Καταλανών',
+            powerContext: 'Το 1204 οι Σταυροφόροι (Φράγκοι) κατέλαβαν την Κωνσταντινούπολη και διέλυσαν την αυτοκρατορία. Η Θεσσαλία κατακτήθηκε από τους Λατίνους ιππότες του Βονιφάτιου του Μομφερρατικού, έγινε πεδίο συγκρούσεων με τους Έλληνες δεσπότες της Ηπείρου, λεηλατήθηκε άγρια από τους Καταλανούς μισθοφόρους (την Καταλανική Εταιρεία, 1309–1311) και κατακτήθηκε από τους Σέρβους του Στέφανου Δουσάν.',
+            dailyLife: 'Για δύο αιώνες, ο αγρότης των Φαρσάλων άλλαζε αφέντη κάθε λίγα χρόνια. Οι Φράγκοι βαρόνοι επέβαλαν το δυτικό φεουδαρχικό σύστημα, αντιμετωπίζοντας τον ντόπιο χωρικό ως δουλοπάροικο με διπλή φορολογία (για τον Φράγκο άρχοντα και για τη Λατινική Εκκλησία). Οι Καταλανοί μισθοφόροι έκαψαν χωριά, άρπαξαν τα ζώα και ερήμωσαν ολόκληρο τον κάμπο, αναγκάζοντας τους κατοίκους να κρύβονται σε πύργους και σπηλιές.',
+            psychology: 'Η κατάρρευση της αυτοκρατορίας βιώθηκε ως συντέλεια του κόσμου. Ο απλός άνθρωπος έχασε κάθε αίσθηση σταθερότητας: έβλεπε ξένους σιδερόφρακτους ιππότες που μιλούσαν ακατανόητες γλώσσες να πατούν τα ιερά του και να αρπάζουν το ψωμί του, βυθίζοντάς τον σε έναν διαρκή τρόμο επιβίωσης.'
+          }
+        ]
+      },
+
+      // -----------------------------------------------------------------------
+      // ΕΝΟΤΗΤΑ 4: ΟΘΩΜΑΝΙΚΗ ΚΥΡΙΑΡΧΙΑ (4 ΥΠΟΠΕΡΙΟΔΟΙ - ΚΑΡΤΕΣ)
+      // -----------------------------------------------------------------------
+      {
+        id: 'ottoman',
+        shortTitle: '4. Τουρκοκρατία',
+        eraTag: 'Ενότητα 4η • Οθωμανική Κυριαρχία (Τέλη 14ου αι. – 1881)',
+        title: 'Από το Τιμάριο στην Τυραννία του Τσιφλικιού',
+        subtitle: 'Πώς η αλλαγή του οθωμανικού συστήματος γης στέρησε από τον χωρικό ακόμη και το κληρονομικό δικαίωμα στο χωράφι του',
+        powerScale: 80,
+        powerLabel: 'Υψηλή Πύλη & Τσιφλικάδες',
+        dependencyDepth: 85,
+        dependencyLabel: 'Καθολική Εξάρτηση Γης',
+        cards: [
+          {
+            code: '4.1',
+            period: 'Τέλη 14ου – 16ος αι.',
+            title: 'Η Οθωμανική Κατάκτηση & το Σύστημα των Τιμαρίων',
+            isTurningPoint: false,
+            powerContext: 'Με την οθωμανική κατάκτηση της Θεσσαλίας, ο Σουλτάνος ανακηρύχθηκε απόλυτος ιδιοκτήτης όλης της γης. Παραχώρησε τη γη ως τιμάρια (εκτάσεις που δίνονταν ισόβια σε Οθωμανούς ιππείς αξιωματούχους, τους σπαχήδες, για να εισπράττουν φόρους αντί μισθού, χωρίς όμως να γίνονται ιδιοκτήτες της γης ούτε να μπορούν να διώξουν αυθαίρετα τον αγρότη).',
+            dailyLife: 'Ο χριστιανός χωρικός —ο ραγιάς (ο μη μουσουλμάνος υπήκοος της αυτοκρατορίας)— διατήρησε το κληρονομικό δικαίωμα να καλλιεργεί το χωράφι του. Πλήρωνε τη δεκάτη (το ένα δέκατο της παραγωγής) και τον κεφαλικό φόρο (ειδικό φόρο υποταγής για τους μη μουσουλμάνους), ενώ ζούσε με τον εφιάλτη του παιδομαζώματος (της βίαιης στρατολόγησης χριστιανόπουλων για το σώμα των γενιτσάρων).',
+            psychology: 'Ο άνθρωπος έμαθε να επιβιώνει ως πολίτης δεύτερης κατηγορίας. Πειθάρχησε στους αυστηρούς κανόνες υποταγής —έσκυβε το κεφάλι όταν περνούσε έφιππος Οθωμανός— βρίσκοντας καταφύγιο στην οικογένεια, την κοινότητα και την ενορία.'
+          },
+          {
+            code: '4.2',
+            period: '17ος – 18ος αι.',
+            title: 'Η Παρακμή της Αυτοκρατορίας & η Γέννηση των Τσιφλικιών',
+            isTurningPoint: true,
+            turningPointTitle: 'ΣΗΜΕΙΟ ΚΑΜΠΗΣ: Η Απώλεια της Γης και η Μετατροπή του Χωρικού σε Κολλίγα',
+            powerContext: 'Καθώς η Οθωμανική Αυτοκρατορία εξασθενούσε στρατιωτικά και οικονομικά, το σύστημα των τιμαρίων κατέρρευσε. Τοπικοί ισχυροί, μπέηδες και διοικητές άρπαξαν ή αγόρασαν τη γη, μετατρέποντάς την σε τσιφλίκια (μεγάλα ιδιωτικά αγροκτήματα όπου ο τσιφλικάς είχε απόλυτη ιδιοκτησία πάνω στη γη και στους ανθρώπους της).',
+            dailyLife: 'Αυτή ήταν η πιο βίαιη ανατροπή για τον θεσσαλό χωρικό: έχασε κάθε δικαίωμα στο χωράφι του και έγινε κολλίγας (ακτήμονας καλλιεργητής που ζούσε σε άθλια πλίνθινη καλύβα του τσιφλικιού, δούλευε με δικά του ζώα και εργαλεία, παρέδιδε τη μισή σοδειά στον μπέη και ζούσε υπό τον διαρκή φόβο της έξωσης). Στο αλώνι, κανείς δεν άγγιζε σπυρί στάρι πριν έρθει ο σουμπασής (ο ένοπλος επιστάτης του τσιφλικά) να σφραγίσει τους σωρούς.',
+            psychology: 'Η ψυχολογία του κολλίγα σημαδεύτηκε από τη μόνιμη ανασφάλεια και το χρέος. Επειδή τον χειμώνα δανειζόταν σπόρο και αλεύρι από τον μπέη με ληστρικούς τόκους, έμενε αιώνια χρεωμένος. Ακόμη και ο γάμος των παιδιών του ή η μετακίνησή του σε άλλο χωριό απαιτούσε την άδεια του αφέντη.'
+          },
+          {
+            code: '4.3',
+            period: 'Τέλη 18ου – αρχές 19ου αι.',
+            title: 'Η Εποχή του Αλή Πασά & των Τοπικών Αγάδων',
+            isTurningPoint: false,
+            powerContext: 'Ο Αλή Πασάς των Ιωαννίνων και οι γιοι του —ιδίως ο Βελή Πασάς που διοίκησε τη Θεσσαλία— άρπαξαν εκατοντάδες χωριά μετατρέποντάς τα σε προσωπικά τους τσιφλίκια. Η αυθαιρεσία των τοπικών αγάδων έφτασε στο αποκορύφωμα.',
+            dailyLife: 'Εκτός από το μερίδιο της σοδειάς, οι χωρικοί των Φαρσάλων υποβάλλονταν σε εξοντωτικά αγγαρειά (υποχρεωτική απλήρωτη εργασία για το χτίσιμο κονάκων, την αποξήρανση ελών και τη μεταφορά ξυλείας). Όσοι δεν άντεχαν την ταπείνωση έφευγαν στα βουνά ως κλέφτες, ενώ όσοι έμεναν στον κάμπο πλήρωναν και τα αντίποινα για τη δράση των κλεφτών.',
+            psychology: 'Στον κάμπο κυριάρχησε η σιωπηλή αντοχή. Ο απλός άνθρωπος έκρυβε τον πόνο και την οργή του μέσα στα δημοτικά τραγούδια και στα νυχτέρια, περιμένοντας μια λύτρωση που έμοιαζε αδύνατη.'
+          },
+          {
+            code: '4.4',
+            period: '1821 – 1881',
+            title: 'Η Μεθοριακή Αγωνία: Εκτός του Ελληνικού Κράτους',
+            isTurningPoint: false,
+            powerContext: 'Μετά την Επανάσταση του 1821, η Θεσσαλία έμεινε εκτός των συνόρων του νεοσύστατου ελληνικού κράτους για πενήντα ολόκληρα χρόνια. Τα σύνορα χαράχτηκαν λίγο νοτιότερα από τα Φάρσαλα, μετατρέποντας την επαρχία σε αυστηρά επιτηρούμενη μεθοριακή ζώνη της Οθωμανικής Αυτοκρατορίας.',
+            dailyLife: 'Οι κάτοικοι ζούσαν ανάμεσα σε δύο κόσμους: έβλεπαν την ελεύθερη Ελλάδα λίγα χιλιόμετρα μακριά, αλλά υπέφεραν από στρατιωτικούς ελέγχους, έκτακτους πολεμικούς φόρους και άγριες καταστολές μετά από κάθε αποτυχημένη επαναστατική εξέγερση (όπως το 1854 και το 1878), όπου άτακτα στρατεύματα λεηλατούσαν τα χωριά του κάμπου.',
+            psychology: 'Η καθημερινότητα σημαδεύτηκε από τη διπλή καχυποψία: οι οθωμανικές αρχές έβλεπαν κάθε χριστιανό χωρικό ως ύποπτο επαναστάτη, ενώ ο ίδιος ζούσε με το βλέμμα στραμμένο στα νότια βουνά, προσμένοντας την ώρα της ένωσης.'
+          }
+        ]
+      },
+
+      // -----------------------------------------------------------------------
+      // ΕΝΟΤΗΤΑ 5: ΝΕΟΤΕΡΟΙ ΚΑΙ ΣΥΓΧΡΟΝΟΙ ΧΡΟΝΟΙ (4 ΥΠΟΠΕΡΙΟΔΟΙ - ΚΑΡΤΕΣ)
+      // -----------------------------------------------------------------------
+      {
+        id: 'modern',
+        shortTitle: '5. Νεότεροι Χρόνοι',
+        eraTag: 'Ενότητα 5η • Νεότεροι & Σύγχρονοι Χρόνοι (1881 – Σήμερα)',
+        title: 'Το Εθνικό Κράτος, ο Ολοκληρωτικός Πόλεμος & η Παγκόσμια Εξάρτηση',
+        subtitle: 'Όταν τα σύγχρονα κράτη και οι παγκόσμιες δυνάμεις μπήκαν μέσα στο σπίτι, το τραπέζι και τη σκέψη κάθε ανθρώπου',
+        powerScale: 96,
+        powerLabel: 'Εθνικό Κράτος & Παγκόσμια Κέντρα',
+        dependencyDepth: 96,
+        dependencyLabel: 'Καθολική Διείσδυση',
+        cards: [
+          {
+            code: '5.1',
+            period: '1881 – 1922',
+            title: 'Η Ενσωμάτωση & η Πικρή Διάψευση των Κολλίγων',
+            isTurningPoint: false,
+            powerContext: 'Το 1881 η Θεσσαλία ενώθηκε με την Ελλάδα. Όμως, πριν αποχωρήσουν, οι Οθωμανοί μπέηδες πούλησαν τα τσιφλίκια σε πλούσιους Έλληνες κεφαλαιούχους της διασποράς. Το ελληνικό κράτος, εφαρμόζοντας το δυτικό αστικό δίκαιο, αναγνώρισε τους νέους αγοραστές ως απόλυτους ιδιοκτήτες.',
+            dailyLife: 'Για τον κολλίγα των Φαρσάλων, η ελευθερία έφερε μια πικρή έκπληξη: αντί να πάρει τη γη που καλλιεργούσε, βρέθηκε αντιμέτωπος με δικαστικούς κλητήρες και χωροφύλακες που εκτελούσαν εξώσεις. Χρειάστηκε η αιματηρή εξέγερση του Κιλελέρ (1910) και η άφιξη των Μικρασιατών προσφύγων (1922) για να προχωρήσει η διανομή της γης στους ακτήμονες.',
+            psychology: 'Ο απλός άνθρωπος κατάλαβε ότι η αλλαγή σημαίας δεν σημαίνει αυτόματα κοινωνική δικαιοσύνη. Έμαθε να διεκδικεί συλλογικά, αλλά συνειδητοποίησε ότι το σύγχρονο κράτος διαθέτει νόμους, δικαστήρια και γραφειοκρατία πολύ πιο αποτελεσματικά από τον παλιό μπέη.'
+          },
+          {
+            code: '5.2',
+            period: '1897 – 1922',
+            title: 'Ο Πόλεμος του 1897, οι Βαλκανικοί & η Μικρά Ασία',
+            isTurningPoint: false,
+            powerContext: 'Στον ελληνοτουρκικό πόλεμο του 1897, τα Φάρσαλα έγιναν ξανά πεδίο μάχης, ενώ ακολούθησε μια δεκαετία αδιάκοπων πολέμων (Βαλκανικοί Πόλεμοι, Α΄ Παγκόσμιος Πόλεμος, Μικρασιατική Εκστρατεία). Το σύγχρονο εθνικό κράτος επέβαλε καθολική στρατιωτική θητεία και πλήρη κινητοποίηση των πόρων.',
+            dailyLife: 'Το 1897 οι κάτοικοι εγκατέλειψαν πανικόβλητοι τα Φάρσαλα παίρνοντας τον δρόμο της προσφυγιάς. Στους πολέμους που ακολούθησαν, οι γενικές επιστρατεύσεις (η υποχρεωτική στράτευση όλων των ανδρών παραγωγικής ηλικίας) άδειασαν τα χωριά, ενώ οι επιτάξεις (η αναγκαστική κατάσχεση αλόγων, κάρων και τροφίμων για τις ανάγκες του στρατού) στέρησαν από τις οικογένειες τα μέσα παραγωγής. Οι γυναίκες και οι ηλικιωμένοι όργωναν μόνοι τον κάμπο.',
+            psychology: 'Η οικογένεια διασπάστηκε βίαια. Για χρόνια, η καθημερινή σκέψη κάθε σπιτικού κρεμόταν από έναν φάκελο του ταχυδρομείου ή έναν κατάλογο πεσόντων στο καφενείο του χωριού.'
+          },
+          {
+            code: '5.3',
+            period: '1940 – 1949',
+            title: 'Ολοκληρωτικός Πόλεμος, Κατοχή & Εμφύλιος Σπαραγμός',
+            isTurningPoint: true,
+            turningPointTitle: 'ΣΗΜΕΙΟ ΚΑΜΠΗΣ: Ο Ολοκληρωτικός Πόλεμος Εισβάλλει Μέσα σε Κάθε Σπίτι',
+            powerContext: 'Στον Β΄ Παγκόσμιο Πόλεμο, τη γερμανική και ιταλική Κατοχή και τον Εμφύλιο που ακολούθησε, ο πόλεμος έγινε ολοκληρωτικός: δεν διεξαγόταν πια μόνο στα μέτωπα, αλλά μέσα σε κάθε γειτονιά, χωράφι και σπίτι. Οι αποφάσεις λαμβάνονταν σε μακρινά πολεμικά επιτελεία του Βερολίνου, της Ρώμης, του Λονδίνου και της Αθήνας.',
+            dailyLife: 'Τα Φάρσαλα βομβαρδίστηκαν το 1941, ενώ στην Κατοχή οι κατακτητές κατάσχεσαν τη σοδειά. Η απαγόρευση κυκλοφορίας όριζε πότε επιτρεπόταν να ανοίξεις την πόρτα σου· τα δελτία τροφίμων και η μαύρη αγορά όριζαν αν θα ζήσουν τα παιδιά σου. Οι άνθρωποι έθαβαν σιτάρι σε πιθάρια κάτω από το χώμα και άλεθαν βελανίδι για ψωμί. Ακολούθησε ο Εμφύλιος, που άδειασε τα ορεινά χωριά, έσκισε οικογένειες στα δύο και επέβαλε πιστοποιητικά κοινωνικών φρονημάτων.',
+            psychology: 'Εδώ χάθηκε κάθε έννοια ιδιωτικότητας και ασφάλειας. Ο απλός άνθρωπος έζησε τον απόλυτο τρόμο: φοβόταν τον κατακτητή, φοβόταν την πείνα, φοβόταν ακόμη και τον γείτονά του. Η εξουσία είχε αποκτήσει τη δύναμη να ελέγχει όχι μόνο το σώμα και το ψωμί του, αλλά και την ίδια του τη σκέψη.'
+          },
+          {
+            code: '5.4',
+            period: '1950 – Σήμερα',
+            title: 'Μεταπολεμική Εποχή & Σύγχρονη Παγκόσμια Κλιμάκωση',
+            isTurningPoint: false,
+            powerContext: 'Μετά τον πόλεμο, η εκμηχάνιση της γεωργίας, η αστυφιλία και η μετανάστευση άλλαξαν το πρόσωπο της Θεσσαλίας. Σταδιακά, η λήψη κρίσιμων αποφάσεων πέρασε από το εθνικό κράτος σε υπερεθνικούς θεσμούς, παγκόσμιες χρηματαγορές, πολυεθνικές εταιρείες και ψηφιακά δίκτυα διοίκησης.',
+            dailyLife: 'Ο σύγχρονος κάτοικος των Φαρσάλων απολαμβάνει ειρήνη, τεχνολογία και υλικά αγαθά αδιανόητα για τους προγόνους του. Όμως, η καθημερινή του επιβίωση εξαρτάται από μηχανισμούς που βρίσκονται χιλιάδες χιλιόμετρα μακριά: διεθνή χρηματιστήρια καθορίζουν την τιμή του βαμβακιού και του σιταριού, γεωπολιτικές κρίσεις εκτοξεύουν το κόστος της ενέργειας και των λιπασμάτων, και ψηφιακά συστήματα ελέγχουν κάθε συναλλαγή.',
+            psychology: 'Η εξάρτηση έγινε αόρατη αλλά καθολική. Δεν υπάρχει πια ο σουμπασής στο αλώνι ούτε κλείνουν οι πύλες της ακρόπολης το βράδυ· όμως ο σύγχρονος άνθρωπος νιώθει συχνά αβοήθητος μπροστά σε απρόσωπες παγκόσμιες αποφάσεις που καθορίζουν το εισόδημα, την εργασία και το μέλλον των παιδιών του.'
+          }
+        ]
+      },
+
+      // -----------------------------------------------------------------------
+      // ΕΝΟΤΗΤΑ 6: ΕΠΙΛΟΓΟΣ — Η ΚΛΙΜΑΚΩΣΗ ΤΗΣ ΕΞΑΡΤΗΣΗΣ
+      // -----------------------------------------------------------------------
+      {
+        id: 'synthesis',
+        shortTitle: '6. Επίλογος',
+        eraTag: 'Ενότητα 6η • Διαχρονική Σύνοψη & Συμπέρασμα',
+        title: 'Η Εξουσία Μεγαλώνει, η Εξάρτηση Βαθαίνει',
+        subtitle: 'Από τον άνακτα και τον τοπικό άρχοντα της Φαρσάλου στα παγκόσμια κέντρα: το αμετάβλητο νήμα της ανθρώπινης μοίρας',
+        powerScale: 100,
+        powerLabel: 'Παγκόσμια & Ψηφιακή Κλίμακα',
+        dependencyDepth: 100,
+        dependencyLabel: 'Αόρατη & Καθολική',
+        isSynthesis: true,
+        comparisonRows: [
+          {
+            era: '1. Αρχαιότητα',
+            distance: 'Τοπική (Ανάκτορο, Πόλη-Κράτος, Μακεδονία)',
+            control: 'Πενέστες, φόρος σοδειάς, φόβος δήωσης & εξανδραποδισμού',
+            psychology: 'Ο φόβος σταματούσε στα τείχη. Η εξουσία είχε ανθρώπινο πρόσωπο.'
+          },
+          {
+            era: '2. Ρωμαϊκή Εποχή',
+            distance: 'Μεσογειακή (Ρώμη — εκατοντάδες μίλια μακριά)',
+            control: 'Λατιφούντια, χρηματικοί φόροι, νομικό δέσιμο στη γη (κολωνοί)',
+            psychology: 'Γέννηση της μοιρολατρίας: «ουδείς μπορεί να αντισταθεί στη Ρώμη».'
+          },
+          {
+            era: '3. Βυζάντιο',
+            distance: 'Αυτοκρατορική & Πνευματική (Κωνσταντινούπολη, Μονές, Φράγκοι)',
+            control: 'Παροικία, αγγαρείες, εκκλησιαστική γαιοκτησία, φραγκική φεουδαρχία',
+            psychology: 'Η υποταγή ταυτίστηκε με τη θρησκευτική αρετή· η κατάρρευση έφερε χάος.'
+          },
+          {
+            era: '4. Τουρκοκρατία',
+            distance: 'Αυτοκρατορική & Τοπική (Υψηλή Πύλη & Τσιφλικάδες)',
+            control: 'Από το τιμάριο στο τσιφλίκι: ο κολλίγας έχασε τη γη και χρεώθηκε αιώνια',
+            psychology: 'Σιωπηλή αντοχή, διαρκής φόβος έξωσης, καταφύγιο στο δημοτικό τραγούδι.'
+          },
+          {
+            era: '5. Νεότεροι & Σήμερα',
+            distance: 'Εθνική & Παγκόσμια (Κράτος, Επιτελεία, Παγκόσμιες Αγορές)',
+            control: 'Επιστρατεύσεις, επιτάξεις, ολοκληρωτικός πόλεμος, παγκόσμια οικονομία',
+            psychology: 'Καθολική διείσδυση: απρόσωπες μακρινές αποφάσεις ορίζουν κάθε πτυχή ζωής.'
+          }
+        ],
+        epilogueCards: [
+          {
+            title: 'Η Αμετάβλητη Ουσία',
+            text: 'Ανά τους αιώνες, στα χώματα της Θεσσαλίας και των Φαρσάλων, άλλαξαν οι γλώσσες, οι σημαίες, οι θεοί και οι νόμοι. Όμως η θεμελιώδης θέση του απλού ανθρώπου απέναντι στα κέντρα εξουσίας παρέμεινε ουσιαστικά η ίδια: ο καλλιεργητής, ο εργάτης και ο οικογενειάρχης υπήρξαν πάντοτε εκείνοι που σήκωσαν το βάρος των φόρων, πλήρωσαν το τίμημα των πολέμων και συντήρησαν με τον κόπο τους τις αυτοκρατορίες.'
+          },
+          {
+            title: 'Η Μεγάλη Μεταβολή: Απόσταση και Βάθος',
+            text: 'Αυτό που άλλαξε δραματικά είναι η κλίμακα της εξουσίας. Όσο τα κέντρα αποφάσεων απομακρύνονταν γεωγραφικά από το χωριό και γιγαντώνονταν διοικητικά και τεχνολογικά, τόσο πιο βαθιά εισχωρούσαν στην καθημερινότητα. Σήμερα δεν υπάρχουν τείχη που κλείνουν το σούρουπο ούτε επιστάτες στο αλώνι· όμως η εξάρτηση από παγκόσμια κέντρα αποφάσεων είναι πιο σύνθετη, αόρατη και καθολική από ποτέ. Η γνώση αυτής της ιστορικής διαδρομής είναι το πρώτο βήμα για να μη χάνει ο απλός άνθρωπος τη συνείδηση και την αξιοπρέπειά του μέσα στη σκιά των ισχυρών.'
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // ΧΑΡΤΟΓΡΑΦΗΣΗ ΕΙΚΟΝΩΝ — 31 φωτογραφίες 16:9 (ονόματα όπως στον φάκελο)
+    // =========================================================================
+    const IMG = {
+      campos:       { file: '2 Landscape_with_fields_and_hills_8f5cf989_2K.jpg', caption: 'Ο θεσσαλικός κάμπος: εύφορη γη, ανοιχτός ορίζοντας και αιώνιο πέρασμα στρατών' },
+      bronze:       { file: '1 Bronze_Age_farmers_working_court…_9cc4986d_2K.jpg', caption: 'Αγρότες της Εποχής του Χαλκού δουλεύουν στην αυλή του ανακτόρου' },
+      scribe:       { file: '3 Scribe_writing_on_clay_tablet_3fe07495_2K.jpg', caption: 'Γραφέας καταγράφει την παραγωγή σε πήλινη πινακίδα Γραμμικής Β΄' },
+      goat:         { file: '4 Farmer_checks_goat_in_yard_a90d931b_2K.jpg', caption: 'Ο βοσκός ελέγχει το ζώο του στην αυλή — κτηνοτροφία και επιβίωση' },
+      aristocrat:   { file: '5 Thessalian_aristocrat_walking_st…_939863d0_2K.jpg', caption: 'Θεσσαλός αριστοκράτης περπατά στην πόλη του' },
+      vines:        { file: '6 Peasant_hoeing_grapevines_bcca128b_2K.jpg', caption: 'Χωρικός σκαλίζει το αμπέλι του' },
+      potter:       { file: '7 Potter_selling_pottery_at_market_ff9bade3_2K.jpg', caption: 'Αγγειοπλάστης πουλά τα πιθάρια του στην αγορά' },
+      ruler:        { file: '8 Ruler_leading_public_procession_…_8b66cfe2_2K.jpg', caption: 'Άρχοντας με πορφύρα προελαύνει με τη φρουρά του ανάμεσα στον λαό' },
+      oxload:       { file: '9 Peasant_family_loading_ox_cart_24ba46b4_2K.jpg', caption: 'Αγροτική οικογένεια φορτώνει το κάρο με τα υπάρχοντά της' },
+      insidehouse:  { file: '10 Woman_and_boy_inside_house_bd629b39_2K.jpg', caption: 'Γυναίκα και παιδί κλείνονται στο σπίτι, μακριά από τον δρόμο των στρατών' },
+      crossroads:   { file: '11 Soldiers_and_farmer_at_crossroads_ae87272b_2K.jpg', caption: 'Ρωμαίοι λεγεωνάριοι ελέγχουν τον δρόμο — ο στρατός περνά από τον κάμπο' },
+      romansoldier: { file: '12 Roman_soldier_inspecting_grain_s…_217a7aa4_2K.jpg', caption: 'Ρωμαίος στρατιώτης επιθεωρεί τους σιτοβολώνες' },
+      official:     { file: '13 Roman_official_inspects_farmstead_73107692_2K.jpg', caption: 'Ρωμαίος αξιωματούχος επιθεωρεί το αγρόκτημα' },
+      wheatpour:    { file: '14 Farmer_pouring_wheat_on_farmstead_2c65def4_2K.jpg', caption: 'Αγρότης αδειάζει το σιτάρι στην αυλή του αγροκτήματος' },
+      nearcart:     { file: '15 Farmer_walking_near_ox_cart_77286b51_2K.jpg', caption: 'Αγρότης περπατά δίπλα στο κάρο με τα βόδια' },
+      withcart:     { file: '16 Farmer_walking_with_ox_cart_8e40e488_2K.jpg', caption: 'Αγρότης με το κάρο του στον δρόμο του χωριού' },
+      courtyard:    { file: '17 People_in_rural_stone_courtyard_8d392d56_2K.jpg', caption: 'Κόσμος σε πέτρινη αυλή — μονή και οικισμός' },
+      romancourt:   { file: '18 Farmers_in_rural_Roman_courtyard_58a3268a_2K.jpg', caption: 'Αγρότες σε αγροτική αυλή' },
+      plowing:      { file: '19 Farmer_plowing_field_with_ox_030ca5c7_2K.jpg', caption: 'Αγρότης οργώνει το χωράφι του με βόδι' },
+      harvest:      { file: '20 Peasant_delivering_harvest_to_st…_c4e25bed_2K.jpg', caption: 'Χωρικός παραδίδει τη σοδειά στον επιστάτη' },
+      mule:         { file: '21 Farmers_walking_with_pack_mule_e918860d_2K.jpg', caption: 'Αγρότες με φορτωμένο μουλάρι' },
+      register:     { file: '22 Official_reviewing_register_with…_e76bc28b_2K.jpg', caption: 'Αξιωματούχος εξετάζει φορολογικό κατάστιχο' },
+      dividing:     { file: '23 Peasant_dividing_wheat_on_estate_547ee27b_2K.jpg', caption: 'Μοιρασιά της σοδειάς στο τσιφλίκι' },
+      oxfamily:     { file: '24 Rural_family_beside_ox_cart_916768b4_2K.jpg', caption: 'Αγροτική οικογένεια δίπλα στο κάρο με τα βόδια' },
+      square:       { file: '25 Farmers_talking_in_village_square_278647d4_2K.jpg', caption: 'Αγρότες συζητούν στην πλατεία του χωριού' },
+      fleeing:      { file: '26 Peasant_family_fleeing_Greco-Tur…_f5975c04.jpg', caption: 'Αγροτική οικογένεια εγκαταλείπει το σπίτι της στον πόλεμο' },
+      pharsala:     { file: '27 Farmers_talking_near_Pharsalus_c4dc7f6a.jpg', caption: 'Αγρότες συζητούν λίγο έξω από τα Φάρσαλα' },
+      parcels:      { file: '28 Farmers_examining_land_parcel_e898fc36.jpg', caption: 'Αγρότες εξετάζουν το χωράφι που τους αναλογεί' },
+      supplycart:   { file: '29 Men_loading_supply_cart_7c23bc85.jpg', caption: 'Άνδρες φορτώνουν εφόδια σε κάρο' },
+      tractor:      { file: '30 Farmer_standing_with_red_tractor_9cc15285.jpg', caption: 'Αγρότης με το πρώτο του τρακτέρ' },
+      occupation:   { file: 'Gemini_Generated_Image_3pkgz43pkgz43pkg.jpg', caption: 'Χωριό υπό Κατοχή: στρατιώτες, κάτοικοι και έγγραφα στους τοίχους' }
+    };
+
+    // Αντιστοίχιση εικόνων ανά υποπερίοδο (κωδικός κάρτας)
+    // ΚΑΝΟΝΑΣ: κάθε εικόνα μπαίνει μόνο στην εποχή που της ταιριάζει.
+    // Οι ρωμαϊκές λεγεωνάριοι/αξιωματούχοι (11, 12, 13) εμφανίζονται ΑΠΟΚΛΕΙΣΤΙΚΑ στη Ρωμαϊκή Ενότητα (2.x).
+    const PERIOD_IMAGES = {
+      // --- Ενότητα 1: Αρχαίοι Χρόνοι (ελληνιστικό/αρχαϊκό οπτικό λεξιλόγιο) ---
+      '1.1': { main: 'scribe' },                                  // γραφέας με πήλινη πινακίδα = ανακτορική γραφειοκρατία
+      '1.2': { main: 'oxload', gallery: ['goat'] },               // μετακίνηση πληθυσμών / κτηνοτροφία μετά την κατάρρευση
+      '1.3': { main: 'aristocrat', gallery: ['vines'] },          // αριστοκρατικός οίκος & καλλιέργεια
+      '1.4': { main: 'insidehouse', gallery: ['potter'] },        // κρύβονται μέσα στα τείχη / αγορά της πόλης
+      '1.5': { main: 'ruler' },                                   // ελληνιστικός άρχοντας με πορφύρα & φρουρά (Μακεδονική κυριαρχία)
+      // --- Ενότητα 2: Ρωμαϊκή Αυτοκρατορία (ρωμαϊκά στρατιωτικά/αξιωματικά σκηνικά) ---
+      '2.1': { main: 'crossroads' },                              // ρωμαίοι λεγεωνάριοι στον δρόμο = κατάκτηση / Φάρσαλα 48 π.Χ.
+      '2.2': { main: 'official', gallery: ['romansoldier'] },     // αυτοκρατορικός αξιωματούχος & σιτοβολώνες = λατιφούντια
+      '2.3': { main: 'romancourt' },                              // ρωμαϊκή αγροτική αυλή = κολωνοί
+      // --- Ενότητα 3: Βυζάντιο (μεσαιωνικά πέτρινα χωριά, χωρίς ρωμαϊκά ή σύγχρονα στοιχεία) ---
+      '3.1': { main: 'nearcart' },                                // δρόμος & οχυρωμένος οικισμός
+      '3.2': { main: 'plowing' },                                 // στρατιώτης-αγρότης οργώνει το κτήμα του
+      '3.3': { main: 'courtyard' },                               // πέτρινη αυλή μονής/οικισμού = Εκκλησία & πάροικοι
+      '3.4': { main: 'harvest' },                                 // παράδοση σοδειάς στον επιστάτη = φραγκική δουλοπαροικία
+      // --- Ενότητα 4: Τουρκοκρατία (οθωμανικά/βαλκανικά προβιομηχανικά σκηνικά) ---
+      '4.1': { main: 'wheatpour' },                               // μέτρημα σοδειάς = δεκάτη
+      '4.2': { main: 'dividing' },                                // μοιρασιά στο τσιφλίκι
+      '4.3': { main: 'withcart' },                                // αγγαρεία στον δρόμο
+      '4.4': { main: 'mule' },                                    // μεθοριακοί δρόμοι & έλεγχοι
+      // --- Ενότητα 5: Νεότεροι Χρόνοι (φωτογραφίες 20ού αιώνα) ---
+      '5.1': { main: 'parcels', gallery: ['square'] },
+      '5.2': { main: 'fleeing', gallery: ['oxfamily'] },
+      '5.3': { main: 'occupation', gallery: ['supplycart'] },
+      '5.4': { main: 'tractor', gallery: ['pharsala'] }
+    };
+
+    const INTRO_IMAGES = ['bronze', 'register'];
+
+    // -------------------------------------------------------------------------
+    // Επίπεδη αλληλουχία slide (presentation style: 1 υποπερίοδος = 1 οθόνη)
+    // -------------------------------------------------------------------------
+    function buildDeck() {
+      const out = [];
+      slidesData.forEach((section, sectionIndex) => {
+        if (section.isIntro) {
+          out.push({ kind: 'cover', section, sectionIndex });
+          section.introCards.forEach((card, cardIndex) => {
+            out.push({ kind: 'intro', section, sectionIndex, card, cardIndex, image: INTRO_IMAGES[cardIndex] });
+          });
+          return;
+        }
+        if (section.isSynthesis) {
+          out.push({ kind: 'table', section, sectionIndex });
+          out.push({ kind: 'epilogue', section, sectionIndex });
+          return;
+        }
+        section.cards.forEach(card => {
+          out.push({ kind: 'period', section, sectionIndex, card, media: PERIOD_IMAGES[card.code] || null });
+        });
+      });
+      return out;
+    }
+
+    const DECK = buildDeck();
+    let currentIndex = 0;
+    let lbState = null;
+
+    const LB_ICON = '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" /></svg>';
+
+    function srcOf(key) {
+      // Τα ονόματα περιέχουν κενά και "…" — κωδικοποιούνται ώστε να φορτώνουν πάντα
+      return encodeURI(IMG[key].file);
+    }
+
+    // -------------------------------------------------------------------------
+    // Εικόνα με click-to-zoom (1ο κλικ μεγέθυνση / 2ο κλικ επιστροφή)
+    // -------------------------------------------------------------------------
+    function mediaFigure(key, options) {
+      const opts = options || {};
+      const img = IMG[key];
+      if (!img) return '';
+      const thumb = opts.thumb ? ' media-figure--thumb' : '';
+      const fill = opts.fill ? ' media-figure--fill' : '';
+      const caption = opts.thumb ? '' : `<figcaption class="media-caption">${img.caption}</figcaption>`;
+      return `
+        <figure class="media-figure aspect-video${thumb}${fill}" role="button" tabindex="0"
+          data-lb-src="${srcOf(key)}" data-lb-caption="${img.caption}"
+          aria-label="Μεγέθυνση εικόνας: ${img.caption}">
+          <img src="${srcOf(key)}" alt="${img.caption}" loading="lazy" decoding="async" draggable="false" />
+          <span class="media-zoom" aria-hidden="true">${LB_ICON}</span>
+          ${caption}
+        </figure>`;
+    }
+
+    function axisBox(kind, title, text, dotClass) {
+      const boxClass = kind === 'daily' ? 'axis-box axis-box--daily' : (kind === 'psy' ? 'axis-box axis-box--psy' : 'axis-box');
+      const titleClass = kind === 'psy' ? 'text-terracotta' : (kind === 'daily' ? 'text-goldSoft' : 'text-goldPharsalos');
+      return `
+        <div class="${boxClass} space-y-1.5">
+          <h4 class="axis-title uppercase font-bold flex items-center gap-2 ${titleClass}">
+            <span class="w-1.5 h-1.5 rounded-full ${dotClass}"></span>${title}
+          </h4>
+          <p class="axis-text text-ivoryText/90 font-light">${text}</p>
+        </div>`;
+    }
+
+    // -------------------------------------------------------------------------
+    // SLIDE 1: Εξώφυλλο
+    // -------------------------------------------------------------------------
+    function renderCover(slide) {
+      const s = slide.section;
+      const chip = 'px-2.5 py-1 rounded-md bg-slateDark/65 border border-goldPharsalos/20';
+      return `
+        <section class="deck-slide slide-pad slide-enter relative overflow-hidden rounded-2xl">
+          <figure class="media-figure cover-frame" role="button" tabindex="0"
+            data-lb-src="${srcOf('campos')}" data-lb-caption="${IMG.campos.caption}"
+            aria-label="Μεγέθυνση εικόνας: ${IMG.campos.caption}">
+            <img src="${srcOf('campos')}" alt="${IMG.campos.caption}" decoding="async" draggable="false"
+              style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" />
+          </figure>
+          <div class="relative z-10 max-w-4xl space-y-4 sm:space-y-5 pointer-events-none">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slateDark/70 border border-goldPharsalos/40 text-goldSoft text-[11px] sm:text-sm tracking-wider">
+              ${s.eraTag}
+            </span>
+            <h1 class="font-serif font-bold text-ivoryText leading-[1.05] text-[clamp(2.2rem,1rem+3.6vw,4.6rem)]">
+              ${s.title}
+            </h1>
+            <p class="font-serif italic text-goldSoft text-[clamp(1.05rem,0.6rem+1vw,1.7rem)] leading-snug max-w-3xl">
+              ${s.subtitle}
+            </p>
+            <div class="w-28 h-0.5 bg-gradient-to-r from-goldPharsalos via-goldSoft to-transparent"></div>
+            <div class="flex flex-wrap gap-2 text-[10.5px] sm:text-xs uppercase tracking-widest text-mutedText">
+              <span class="${chip}">7 Ενότητες</span>
+              <span class="${chip}">20 Υποπερίοδοι</span>
+              <span class="${chip}">31 Φωτογραφίες</span>
+              <span class="${chip}">16ος αι. π.Χ. → Σήμερα</span>
+            </div>
+            <div class="pt-1 pointer-events-auto">
+              <button onclick="nextSlide()"
+                class="px-7 py-3.5 rounded-xl bg-goldPharsalos hover:bg-goldSoft text-slateDark font-semibold text-base sm:text-lg shadow-xl shadow-goldPharsalos/20 inline-flex items-center gap-2 transition-all transform hover:-translate-y-0.5">
+                <span>Έναρξη από τις Πρώτες Μαρτυρίες</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </button>
+            </div>
+            <p class="text-[10px] uppercase tracking-[0.18em] text-mutedText/80">
+              ← → πλοήγηση · κλικ στη φωτογραφία για μεγέθυνση
+            </p>
+          </div>
+        </section>`;
+    }
+
+    // -------------------------------------------------------------------------
+    // SLIDE 2-3: Εισαγωγικές θέσεις (τόπος & κεντρική θέση έρευνας)
+    // -------------------------------------------------------------------------
+    function renderIntro(slide) {
+      const c = slide.card;
+      return `
+        <section class="deck-slide slide-pad slide-enter">
+          <div class="period-grid">
+            <div class="space-y-3">
+              <span class="inline-block px-3 py-1 rounded-md bg-goldPharsalos/15 text-goldPharsalos text-[11px] sm:text-xs font-semibold uppercase tracking-wider">
+                ${c.badge}
+              </span>
+              <h2 class="font-serif font-bold text-ivoryText slide-title">${c.title}</h2>
+              <div class="w-20 h-0.5 bg-gradient-to-r from-goldPharsalos to-transparent"></div>
+              <p class="text-ivoryText/90 axis-text font-light">${c.text}</p>
+            </div>
+            <div>${mediaFigure(slide.image)}</div>
+          </div>
+        </section>`;
+    }
+
+    // -------------------------------------------------------------------------
+    // SLIDE 4-23: Υποπερίοδοι (κύρια εικόνα + gallery + 3 άξονες ανάλυσης)
+    // -------------------------------------------------------------------------
+    function renderPeriod(slide) {
+      const c = slide.card;
+      const m = slide.media;
+      const gallery = (m && m.gallery)
+        ? `<div class="grid grid-cols-3 gap-2.5">${m.gallery.map(k => mediaFigure(k, { thumb: true })).join('')}</div>`
+        : '';
+      return `
+        <section class="deck-slide slide-pad slide-enter">
+          <div class="period-grid">
+            <div class="space-y-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-1 rounded-md text-[11px] sm:text-xs font-bold tracking-wider uppercase ${
+                  c.isTurningPoint ? 'bg-terracotta text-ivoryText' : 'bg-goldPharsalos/20 text-goldPharsalos'
+                }">${c.code} • ${c.period}</span>
+                ${c.isTurningPoint ? `
+                  <span class="px-2.5 py-1 rounded-full bg-terracotta/25 border border-terracotta/60 text-goldSoft text-[10px] sm:text-[11px] font-semibold uppercase tracking-widest">
+                    Σημείο Καμπής
+                  </span>` : ''}
+              </div>
+              <h2 class="font-serif font-bold text-ivoryText slide-title">${c.title}</h2>
+              ${c.isTurningPoint && c.turningPointTitle
+                ? `<p class="text-xs sm:text-sm font-semibold text-terracotta leading-snug">${c.turningPointTitle}</p>`
+                : ''}
+              <div class="space-y-2 pt-0.5">
+                ${axisBox('power', 'Το Πλαίσιο της Εξουσίας', c.powerContext, 'bg-goldPharsalos')}
+                ${axisBox('daily', 'Η Καθημερινότητα & το Τραπέζι', c.dailyLife, 'bg-ivoryText')}
+                ${axisBox('psy', 'Ψυχολογία & Τρόπος Σκέψης', c.psychology, 'bg-terracotta')}
+              </div>
+            </div>
+            <div class="space-y-2.5">
+              ${m ? mediaFigure(m.main, { fill: true }) : ''}
+              ${gallery}
+            </div>
+          </div>
+        </section>`;
+    }
+
+    // -------------------------------------------------------------------------
+    // SLIDE 24: Πίνακας διαχρονικής κλιμάκωσης
+    // -------------------------------------------------------------------------
+    function renderTable(slide) {
+      const s = slide.section;
+      return `
+        <section class="deck-slide slide-pad slide-enter space-y-3">
+          <div class="flex flex-wrap items-end justify-between gap-3 border-b border-goldPharsalos/25 pb-2.5">
+            <div>
+              <span class="text-[11px] sm:text-sm uppercase tracking-widest text-goldPharsalos font-semibold">${s.eraTag}</span>
+              <h2 class="font-serif font-bold text-ivoryText slide-title mt-1">${s.title}</h2>
+            </div>
+            <p class="font-serif italic text-xs sm:text-base text-mutedText max-w-lg">${s.subtitle}</p>
+          </div>
+          <div class="bg-cardSurface/95 gold-border rounded-xl overflow-hidden shadow-2xl">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-cardElevated border-b border-goldPharsalos/30 text-goldSoft text-[11px] sm:text-[12.5px] uppercase tracking-wider">
+                    <th class="py-2.5 px-3.5 font-semibold">Ιστορική Εποχή</th>
+                    <th class="py-2.5 px-3.5 font-semibold">Απόσταση Κέντρου Εξουσίας</th>
+                    <th class="py-2.5 px-3.5 font-semibold">Μορφή Ελέγχου στην Καθημερινότητα</th>
+                    <th class="py-2.5 px-3.5 font-semibold">Ψυχολογικό Αποτύπωμα</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-goldPharsalos/15">
+                  ${s.comparisonRows.map(row => `
+                    <tr class="hover:bg-cardElevated/60 transition-colors align-top">
+                      <td class="py-3 px-3.5 font-serif font-bold text-goldSoft whitespace-nowrap axis-text">${row.era}</td>
+                      <td class="py-3 px-3.5 text-ivoryText font-medium axis-text">${row.distance}</td>
+                      <td class="py-3 px-3.5 text-ivoryText/90 axis-text">${row.control}</td>
+                      <td class="py-3 px-3.5 text-mutedText italic axis-text">${row.psychology}</td>
+                    </tr>`).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>`;
+    }
+
+    // -------------------------------------------------------------------------
+    // SLIDE 25: Επίλογος & συμπεράσματα
+    // -------------------------------------------------------------------------
+    function renderEpilogue(slide) {
+      const s = slide.section;
+      return `
+        <section class="deck-slide slide-pad slide-enter">
+          <div class="period-grid">
+            <div class="space-y-2.5">
+              <span class="text-[11px] sm:text-sm uppercase tracking-widest text-goldPharsalos font-semibold">${s.eraTag}</span>
+              <h2 class="font-serif font-bold text-ivoryText slide-title">${s.title}</h2>
+              ${s.epilogueCards.map(card => `
+                <article class="axis-box space-y-1.5">
+                  <h3 class="font-serif text-lg sm:text-2xl font-bold text-goldSoft leading-tight">${card.title}</h3>
+                  <p class="text-ivoryText/95 axis-text font-light">${card.text}</p>
+                </article>`).join('')}
+              <div class="flex flex-wrap items-center gap-2 pt-0.5">
+                <button onclick="goToSlide(0)"
+                  class="px-5 py-2.5 rounded-xl bg-cardSurface hover:bg-goldPharsalos/20 text-ivoryText border border-goldPharsalos/30 text-sm sm:text-base font-medium flex items-center gap-2 transition-all">
+                  <svg class="w-4 h-4 text-goldPharsalos" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                  </svg>
+                  <span>Επιστροφή στην αρχή</span>
+                </button>
+              </div>
+            </div>
+            <div>${mediaFigure('campos')}</div>
+          </div>
+        </section>`;
+    }
+
+    // -------------------------------------------------------------------------
+    // ΠΛΟΗΓΗΣΗ: χρονογραμμή ενοτήτων + υποπερίοδοι + μετρητές
+    // -------------------------------------------------------------------------
+    function chipLabel(item) {
+      switch (item.kind) {
+        case 'cover': return 'Αρχική';
+        case 'intro': return 'Θέση ' + String.fromCharCode(65 + (item.cardIndex || 0));
+        case 'period': return item.card.code;
+        case 'table': return 'Σύνοψη';
+        case 'epilogue': return 'Συμπεράσματα';
+        default: return '•';
+      }
+    }
+
+    function renderNav() {
+      const slide = DECK[currentIndex];
+      const sectionIndex = slide.sectionIndex;
+
+      document.getElementById('timeline-nav').innerHTML = slidesData.map((section, index) => {
+        const active = index === sectionIndex;
+        const number = section.shortTitle.split('.')[0];
+        const label = section.shortTitle.replace(/^\d+\.\s*/, '');
+        return `<button type="button" onclick="goToSection(${index})" title="${section.eraTag}"
+          class="px-2.5 py-1 rounded-md text-[10px] sm:text-[11px] whitespace-nowrap border transition-all ${
+            active
+              ? 'bg-goldPharsalos text-slateDark border-goldPharsalos font-bold shadow-[0_0_12px_rgba(212,175,55,0.35)]'
+              : 'bg-cardSurface/60 text-mutedText border-goldPharsalos/20 hover:text-goldSoft hover:border-goldPharsalos/50'
+          }">
+          <span class="opacity-60 mr-1">${number}</span>${label}
+        </button>`;
+      }).join('');
+
+      const inSection = DECK.map((item, index) => ({ item, index }))
+        .filter(entry => entry.item.sectionIndex === sectionIndex);
+
+      document.getElementById('subnav-label').textContent =
+        slidesData[sectionIndex].shortTitle.replace(/^\d+\.\s*/, '');
+
+      document.getElementById('subnav').innerHTML = inSection.map((entry) => {
+        const active = entry.index === currentIndex;
+        return `<button type="button" role="tab" aria-selected="${active}" onclick="goToSlide(${entry.index})"
+          class="px-2 py-0.5 rounded-md text-[9.5px] sm:text-[10.5px] whitespace-nowrap border tracking-wide transition-all ${
+            active
+              ? 'bg-goldPharsalos/20 text-goldSoft border-goldPharsalos/60 font-semibold'
+              : 'bg-transparent text-mutedText/80 border-transparent hover:text-goldSoft hover:bg-cardSurface/60'
+          }">
+          ${chipLabel(entry.item)}
+        </button>`;
+      }).join('');
+    }
+
+    function updateMeters(section) {
+      document.getElementById('power-scale-bar').style.width = `${section.powerScale}%`;
+      document.getElementById('power-scale-text').textContent = `${section.powerScale}%`;
+      document.getElementById('dependency-depth-bar').style.width = `${section.dependencyDepth}%`;
+      document.getElementById('dependency-depth-text').textContent = `${section.dependencyDepth}%`;
+      document.getElementById('reading-progress-bar').style.width =
+        `${Math.round(((currentIndex + 1) / DECK.length) * 100)}%`;
+    }
+
+    function preloadAhead() {
+      [1, 2].forEach(offset => {
+        const upcoming = DECK[currentIndex + offset];
+        if (!upcoming) return;
+        let key = null;
+        if (upcoming.kind === 'period' && upcoming.media) key = upcoming.media.main;
+        else if (upcoming.kind === 'intro') key = upcoming.image;
+        else if (upcoming.kind === 'cover' || upcoming.kind === 'epilogue') key = 'campos';
+        if (key) { const pre = new Image(); pre.src = srcOf(key); }
+      });
+    }
+
+    function renderSlide() {
+      const slide = DECK[currentIndex];
+      const container = document.getElementById('slide-container');
+      let html = '';
+
+      switch (slide.kind) {
+        case 'cover': html = renderCover(slide); break;
+        case 'intro': html = renderIntro(slide); break;
+        case 'period': html = renderPeriod(slide); break;
+        case 'table': html = renderTable(slide); break;
+        case 'epilogue': html = renderEpilogue(slide); break;
+        default: html = '';
+      }
+
+      container.innerHTML = html;
+      container.scrollTop = 0;
+
+      updateMeters(slide.section);
+      renderNav();
+
+      document.getElementById('slide-counter').textContent = `${currentIndex + 1} / ${DECK.length}`;
+      document.getElementById('btn-prev').disabled = currentIndex === 0;
+      document.getElementById('btn-next').disabled = currentIndex === DECK.length - 1;
+
+      preloadAhead();
+
+      try {
+        window.history.replaceState(null, '', '#slide=' + (currentIndex + 1));
+      } catch (err) { /* file:// περιορισμοί — αγνοείται */ }
+    }
+
+    function goToSlide(index) {
+      currentIndex = Math.max(0, Math.min(DECK.length - 1, index));
+      renderSlide();
+    }
+
+    function nextSlide() { goToSlide(currentIndex + 1); }
+    function prevSlide() { goToSlide(currentIndex - 1); }
+
+    function goToSection(sectionIndex) {
+      const target = DECK.findIndex(item => item.sectionIndex === sectionIndex);
+      if (target !== -1) goToSlide(target);
+    }
+
+    function toggleFullscreen() {
+      const root = document.documentElement;
+      if (!document.fullscreenElement) {
+        if (root.requestFullscreen) root.requestFullscreen().catch(() => {});
+      } else if (document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // LIGHTBOX: 1ο κλικ = μεγέθυνση από τη θέση της, 2ο κλικ = επιστροφή
+    // -------------------------------------------------------------------------
+    function openLightbox(src, caption, sourceEl) {
+      const lb = document.getElementById('lightbox');
+      const img = document.getElementById('lb-img');
+      if (!lb || !img) return;
+
+      lbState = {
+        sourceEl: sourceEl || null,
+        rect: sourceEl ? sourceEl.getBoundingClientRect() : null
+      };
+
+      document.getElementById('lb-caption').textContent = caption || '';
+      img.style.transition = 'none';
+      img.style.transform = 'none';
+      img.style.opacity = '0';
+      img.alt = caption || '';
+      img.src = src;
+
+      lb.classList.add('is-open');
+      document.body.classList.add('lb-open');
+      document.getElementById('lb-close').focus({ preventScroll: true });
+
+      const animateIn = () => {
+        if (!lb.classList.contains('is-open')) return;
+        const target = img.getBoundingClientRect();
+        const origin = lbState && lbState.rect;
+
+        if (!origin || !target.width) {
+          img.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+          img.style.transform = 'none';
+          img.style.opacity = '1';
+          return;
+        }
+
+        const scale = Math.max(0.15, Math.min(1, origin.width / target.width));
+        const dx = (origin.left + origin.width / 2) - (target.left + target.width / 2);
+        const dy = (origin.top + origin.height / 2) - (target.top + target.height / 2);
+
+        img.style.transform = `translate(${dx}px, ${dy}px) scale(${scale})`;
+        img.style.opacity = '0.35';
+
+        requestAnimationFrame(() => {
+          img.style.transition = 'transform 0.52s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.34s ease';
+          img.style.transform = 'none';
+          img.style.opacity = '1';
+        });
+      };
+
+      if (img.complete && img.naturalWidth) {
+        requestAnimationFrame(animateIn);
+      } else {
+        img.onload = () => requestAnimationFrame(animateIn);
+        img.onerror = () => { img.style.opacity = '1'; };
+      }
+    }
+
+    function closeLightbox() {
+      const lb = document.getElementById('lightbox');
+      const img = document.getElementById('lb-img');
+      if (!lb || !lb.classList.contains('is-open')) return;
+
+      const finish = () => {
+        lb.classList.remove('is-open');
+        document.body.classList.remove('lb-open');
+        img.style.transition = 'none';
+        img.style.transform = 'none';
+        img.style.opacity = '0';
+        if (lbState && lbState.sourceEl && typeof lbState.sourceEl.focus === 'function') {
+          try { lbState.sourceEl.focus({ preventScroll: true }); } catch (err) { /* noop */ }
+        }
+        lbState = null;
+      };
+
+      const origin = lbState && lbState.rect;
+      const current = img.getBoundingClientRect();
+
+      if (origin && current.width) {
+        const scale = Math.max(0.15, Math.min(1, origin.width / current.width));
+        const dx = (origin.left + origin.width / 2) - (current.left + current.width / 2);
+        const dy = (origin.top + origin.height / 2) - (current.top + current.height / 2);
+        img.style.transition = 'transform 0.42s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.34s ease';
+        img.style.transform = `translate(${dx}px, ${dy}px) scale(${scale})`;
+        img.style.opacity = '0.25';
+        window.setTimeout(finish, 400);
+        return;
+      }
+
+      img.style.transition = 'opacity 0.24s ease, transform 0.24s ease';
+      img.style.transform = 'scale(0.96)';
+      img.style.opacity = '0';
+      window.setTimeout(finish, 250);
+    }
+
+    // -------------------------------------------------------------------------
+    // ΣΥΜΒΑΝΤΑ: κλικ σε εικόνα, κλείσιμο, πληκτρολόγιο, αρχικοποίηση
+    // -------------------------------------------------------------------------
+    function setupLightbox() {
+      const lb = document.getElementById('lightbox');
+      if (!lb) return;
+
+      lb.addEventListener('click', closeLightbox);
+
+      const lbImg = document.getElementById('lb-img');
+      lbImg.addEventListener('click', (event) => {
+        event.stopPropagation();
+        closeLightbox();
+      });
+
+      const closeBtn = document.getElementById('lb-close');
+      closeBtn.addEventListener('click', (event) => {
+        event.stopPropagation();
+        closeLightbox();
+      });
+
+      // Delegation: κάθε εικόνα της παρουσίασης ανοίγει το lightbox
+      document.addEventListener('click', (event) => {
+        const figure = event.target.closest ? event.target.closest('.media-figure') : null;
+        if (!figure) return;
+        event.preventDefault();
+        openLightbox(figure.dataset.lbSrc, figure.dataset.lbCaption, figure);
+      });
+
+      // Πληκτρολόγιο: Enter / Space πάνω σε εστιασμένη εικόνα
+      document.addEventListener('keydown', (event) => {
+        const active = document.activeElement;
+        if (active && active.classList && active.classList.contains('media-figure') &&
+            (event.key === 'Enter' || event.key === ' ')) {
+          event.preventDefault();
+          openLightbox(active.dataset.lbSrc, active.dataset.lbCaption, active);
+        }
+      });
+
+      window.addEventListener('resize', () => {
+        if (lbState) lbState.rect = null;
+      });
+    }
+
+    function setupKeyboardNavigation() {
+      document.addEventListener('keydown', (event) => {
+        const tag = event.target && event.target.tagName ? event.target.tagName : '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+
+        if (event.key === 'Escape') {
+          if (document.body.classList.contains('lb-open')) closeLightbox();
+          return;
+        }
+
+        if (document.body.classList.contains('lb-open')) return;
+
+        const active = document.activeElement;
+        if (active && active.classList && active.classList.contains('media-figure')) return;
+
+        switch (event.key) {
+          case 'ArrowRight':
+          case 'ArrowDown':
+          case 'PageDown':
+          case ' ':
+            event.preventDefault();
+            nextSlide();
+            break;
+          case 'ArrowLeft':
+          case 'ArrowUp':
+          case 'PageUp':
+            event.preventDefault();
+            prevSlide();
+            break;
+          case 'Home':
+            event.preventDefault();
+            goToSlide(0);
+            break;
+          case 'End':
+            event.preventDefault();
+            goToSlide(DECK.length - 1);
+            break;
+          case 'f':
+          case 'F':
+            event.preventDefault();
+            toggleFullscreen();
+            break;
+          default:
+            break;
+        }
+      });
+    }
+
+    function initApp() {
+      setupLightbox();
+      setupKeyboardNavigation();
+      goToSlide(readHashIndex());
+    }
+
+    // Deep link: #slide=12 ανοίγει απευθείας τη διαφάνεια 12
+    function readHashIndex() {
+      const match = /slide=(\d+)/.exec(window.location.hash || '') || /^#(\d+)$/.exec(window.location.hash || '');
+      if (!match) return 0;
+      const target = parseInt(match[1], 10) - 1;
+      return Number.isNaN(target) ? 0 : target;
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+
+  </script>
+</body>
+</html>
